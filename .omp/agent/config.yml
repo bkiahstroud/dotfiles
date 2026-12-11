@@ -1,35 +1,10 @@
 providers:
-  webSearchOrder:
-    - google
-    - duckduckgo
-    - startpage
-    - ecosia
-    - mojeek
-    - public
-  webSearchExclude:
-    - perplexity
-    - gemini
-    - anthropic
-    - codex
-    - xai
-    - zai
-    - exa
-    - tinyfish
-    - jina
-    - kagi
-    - tavily
-    - firecrawl
-    - brave
-    - kimi
-    - parallel
-    - synthetic
-    - searxng
   fetch: auto
 bash:
   patterns:
-    - match: "helm upgrade *"
+    - match: helm upgrade *
       approval: deny
-    - match: "helm install *"
+    - match: helm install *
       approval: deny
     - match: "*psql*"
       approval: deny
@@ -37,27 +12,25 @@ bash:
       approval: deny
     - match: "*ssh *"
       approval: deny
-    - match: "git add*"
+    - match: git add*
       approval: deny
-    - match: "git commit*"
+    - match: git commit*
       approval: deny
-    - match: "git push*"
+    - match: git push*
       approval: deny
-    # - match: "sed *"
-    #   approval: prompt
-    # - match: "echo *"
-    #   approval: prompt
     - match: "*deploy*"
       approval: prompt
     - match: "*kubectl*"
       approval: prompt
     - match: "*helm *"
       approval: prompt
+    - match: "*docker *"
+      approval: prompt
 symbolPreset: nerd
 theme:
   dark: dark-tokyo-night
   light: light
-setupVersion: 2
+setupVersion: 3
 statusLine:
   preset: nerd
   separator: powerline-thin
@@ -121,6 +94,15 @@ includeUsage: global
 composer:
   shape: band
 modelRoles:
-  {}
+  web: web/google
 dev:
   autoqaConsent: denied
+retry:
+  fallbackChains:
+    web:
+      - web/duckduckgo
+      - web/startpage
+      - web/ecosia
+      - web/mojeek
+      - web/public
+      - web/hosted

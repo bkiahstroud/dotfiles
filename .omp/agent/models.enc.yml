@@ -4,8 +4,8 @@ providers:
         apiKey: ENC[AES256_GCM,data:s1NYOl+Lr+T5UtsAfcpRLixFdCYGXB+gQQc9GSYaSyfpH+dP,iv:u7iQW7JmUuNrnfMHIelKBeAcRJINt/E7FRYtGobN1gw=,tag:yQLJnMRjsmpzc2FuEmhPMA==,type:str]
         api: openai-responses
         models:
-            - id: ENC[AES256_GCM,data:qPwGUOrqXzw2nIc+2v59r5/QHcDoa8Dt6TMNhfjD4mtt6Q==,iv:8DkUkO2V6kffgtdl2xMr03CtURRurBi5S01ZYVYGwAM=,tag:aHpc+0txTnOxKJ37Fux2Jg==,type:str]
-              name: ENC[AES256_GCM,data:iSGmP1zKgvx3mwh1xttPfbbHBs86n51lUj1usuwY,iv:a9ErVea4ArRrP2IGsH0IoTkqLvYRKJnqXvJ5/eWeIJs=,tag:h7y+IO2FRQhyDqEA4VFvwA==,type:str]
+            - id: ENC[AES256_GCM,data:8m26uRjhgXiAWP0sEgCDEyzvB6e+HlTZGWbxX/cAHC+JiyF5,iv:B3Wv7pEGFXhDV+Ng7+zMrSsxprTT6yV7foDjRVKJJ1Q=,tag:C8Ywi68HYleK7Ffr4N2pdA==,type:str]
+              name: ENC[AES256_GCM,data:fR5TaDPAsp44YDce9I8r4bcJ9TDWXls=,iv:edJEFQTlqcf5EfBwARcdMe6Ml2fB8BzFOL01VtTpr8w=,tag:dTUM+pMc6/SPNPMsqYcdFQ==,type:str]
               reasoning: true
               cost:
                 input: 0
@@ -13,7 +13,7 @@ providers:
                 cacheRead: 0
                 cacheWrite: 0
     beast:
-        baseUrl: ENC[AES256_GCM,data:4Lm/rspTDOnDle4ONPe69qemY5ZxetBo2gA31uq+DhL8qAUeUUx9XCTnOK2E4TR5mwbXdnpWqiQ=,iv:aDoUvrez9FZFX8rq2K9gW8/falsObm9YBSc12aeHTeo=,tag:LjtZH5J+VQRXnwwIntvh7Q==,type:str]
+        baseUrl: ENC[AES256_GCM,data:bUn3HAJGwURtF4dj00dB2zCbFir8W0ZJHgIwTSNwICrJN2YC7m03kQ==,iv:eg0+66Titv2OQNB4fpZpDrFEa/JD37arjJ19zAHtwCk=,tag:ky3cxkUYKjYl59caEataTw==,type:str]
         apiKey: ENC[AES256_GCM,data:+En9ULd5Pc/LG3Ezf+HuhMe/OrNp2tE+GKY1vtYuL4qJrgc2,iv:YadIxikb4FNEsAwqlIrUtXBxSnkXzi8pisCbu9zfeMI=,tag:kwfE3X/qIQhfZOEeZ1r3UA==,type:str]
         api: openai-responses
         models:
@@ -26,12 +26,12 @@ providers:
                 cacheRead: 0
                 cacheWrite: 0
     wolverine:
-        baseUrl: ENC[AES256_GCM,data:nRU8dCsynxnmh7VgDNNX61TPWIGT5tfraZpyP8kIScu0QZNYKiau9cS0VNWRdtBYcKcLLSQ=,iv:5OLrHZo3oGZNmkVIu50fazw2sEL7u08/MAeVHc1YIMk=,tag:9RN+OR/d2RB8Sz0ZuUMnWg==,type:str]
-        apiKey: ENC[AES256_GCM,data:iy97UEr8uaEvSASmYFH6VvPa5t0A19lE6dSoLEhlNpK2CBNU,iv:2paRg9OrzKt8LYjvnvMUowuy3/5tmkP7uPhwgx8EaqE=,tag:pYSiqhsNY9Z5AjDW6kAvHw==,type:str]
+        baseUrl: ENC[AES256_GCM,data:HPWJQZtwWBi+JG7skSzea2nuv51+MMDxr0umLe60VGPNBSgFqFajYYdjmDg=,iv:b+9xUgUTSD6/08oB5zP9nZXrgybmvy7KKPl0UUXXt8Y=,tag:lp8lG7EiVnLDLsBgObE3bw==,type:str]
+        apiKey: ENC[AES256_GCM,data:3RCdM9wphvc2OFgUQ1pbVyIIk111XzF7unAhtTA9OPwc6/80,iv:c36wPJTGu+TnsyIiyfvBaL+c9iXbK4yaXwCSxkt/lrs=,tag:dYaZtWJItQfMdL6yJYsf/A==,type:str]
         api: openai-responses
         models:
-            - id: ENC[AES256_GCM,data:B/cU/2qJBIJSWQegVj3Nx63NRUXWJOoH,iv:SN28bT5kZkqtkTTuR2WY46YJjeXg44YMTxMJ1LQMcCI=,tag:/+e5wxCem3dLOoxwHAmDrg==,type:str]
-              name: ENC[AES256_GCM,data:MkxWCD4/TdUBuGdv6y/IVD/3922FzeLUlAtZ,iv:ejPbD+ozN6zKxJ+kt0CPYwwNG+WrWBlz6pBhCOO2erA=,tag:ZF5KcUAo0mcTS9Delu4VBQ==,type:str]
+            - id: ENC[AES256_GCM,data:gYUKH5revjXsU7th9e+spYUx/AF/56q47GQpcg==,iv:n5tpMMvw992M80fESbsPBK7+h1OU4IP5q3lN2Hk20JE=,tag:3Kb/UCuftVHaFsmGgfO8UA==,type:str]
+              name: ENC[AES256_GCM,data:ujfVbZL+SBe8UkFu5gDEREFV2DmTYXnqCaqtuIg=,iv:8rp/FVpD5N0jhJt/gsS8HXUoHnf/DqztlnHN5gEMoHo=,tag:QG4uoXDp7XT0Le/1DeTAFw==,type:str]
               reasoning: true
               cost:
                 input: 0
@@ -39,7 +39,7 @@ providers:
                 cacheRead: 0
                 cacheWrite: 0
     wolverine1:
-        baseUrl: ENC[AES256_GCM,data:32SNg7G065jwF6bzfDx5esei37sQ6VlejiA3SRAt8sOWcN2wh0E/rKElblw=,iv:HIGNxQeqsJzyzvdKp7Pw9LtQKUGjo85VdtgsLsMNH6M=,tag:EVCNh6b5St4ivW+MWy5MbA==,type:str]
+        baseUrl: ENC[AES256_GCM,data:ujtNqz+nwSDFh7ElZZN2w7G7Ehb1dyw1Jb8evSliPz3mVpuetiA7WLcW4dM=,iv:MUvT5aS9np2HhIoN2+NqK5UGZkCT7ko9Py5FgVqlmA0=,tag:VUBc7/CrvKToBhARBX9rOw==,type:str]
         apiKey: ENC[AES256_GCM,data:MBn1Obm3gqIJaRdxerTP4lottKg/4E9qt/luALDzRyoKFdQX,iv:43BPWD0zFDTMfY4miJEbZhJ0zSfBXy+84meAZU2t7ds=,tag:wXoUwEriUIJs5dfjSLnj8g==,type:str]
         api: openai-responses
         models:
@@ -63,6 +63,6 @@ sops:
             -----END AGE ENCRYPTED FILE-----
           recipient: age16pe06tr6zl2pwx3yyawrlkc75z59jtkfwv4lysxp7lq8w34zxvsq3tjk9y
     encrypted_regex: ^(apiKey|baseUrl|id|name)$
-    lastmodified: "2026-11-15T14:43:31Z"
-    mac: ENC[AES256_GCM,data:C+VGI+4bGjqi8Q/wQ7YGhVtvJsWFXxGkwn3b3PBksGON9UEH1zozZ4CrCcGbBarLGmOmKG87KsfMCLlK5+IUVPlkE4dz3y0hj3lTQ8gY+2gn/pfBZgcr9KGI1Q8h1otot5Vq6WxaWz3QDRPxJWy1gBLqEkJi3kDesUidFF36wfw=,iv:k/eBHS3aNW1YMqpdC2G8bU6aV/Wm306S9wDMY411ql4=,tag:xj9Z3pluWa9112yDHMD9BQ==,type:str]
+    lastmodified: "2026-12-11T14:40:00Z"
+    mac: ENC[AES256_GCM,data:YxZ+/aTAY0ZEt3CEvJPYkrTA7wipmc2RumExmhlzcMf8DSIel6PvK97CCbIHO3wBQWQGBspjB2Qo8FfSV3VuFT8pccyldAmRscM77baOLkXBkSozhSq0XtF4bpNHrPnAMRY3YQlW9KfZAoCOKFff9qriYHsC+XBFZ1wLyE1PZSQ=,iv:VdVqcmunsFlVtZE0YujKUTythtq2ReGn/lnMkGUI04s=,tag:Hv91vS6E+P4kxLcyHsauhw==,type:str]
     version: 3.13.3
