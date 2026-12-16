@@ -1,7 +1,7 @@
 -- TODO: reorganize order?
 
-local add, now, later = MiniDeps.add, MiniDeps.now, MiniDeps.later
-local now_if_args = _G.Config.now_if_args
+local add = vim.pack.add
+local now, now_if_args, later = Config.now, Config.now_if_args, Config.later
 
 now(function()
   -- Set up to not prefer extension-based icon for some extensions
@@ -39,13 +39,39 @@ now_if_args(function()
 end)
 
 now(function()
-  require('mini.notify').setup()
+  require('mini.notify').setup({
+    content = {
+      -- Use notification message as is for LSP progress
+      format = function(notif)
+        if notif.data.source == 'lsp_progress' then
+          return notif.msg
+        end
+        return MiniNotify.default_format(notif)
+      end,
+    },
+    window = {
+      config = function()
+        local only_lsp_progress = true
+        for _, notif in pairs(MiniNotify.get_all()) do
+          if notif.ts_remove == nil and (notif.data or {}).source ~= 'lsp_progress' then
+            only_lsp_progress = false
+            break
+          end
+        end
+        return { border = only_lsp_progress and 'none' or 'single' }
+      end,
+    },
+  })
 end)
+
 now(function()
   require('mini.sessions').setup()
 end)
 now(function()
   require('mini.starter').setup()
+end)
+now(function()
+  require('mini.statuscolumn').setup()
 end)
 now(function()
   require('mini.statusline').setup()
@@ -132,7 +158,7 @@ later(function()
   require('mini.comment').setup()
 end)
 
-later(function()
+now_if_args(function()
   -- Customize post-processing of LSP responses for a better user experience.
   -- Don't show 'Text' suggestions (usually noisy) and show snippets last.
   -- local process_items_opts = { kind_priority = { Text = -1, Snippet = 99 } }
@@ -152,7 +178,7 @@ later(function()
   local on_attach = function(ev)
     vim.bo[ev.buf].omnifunc = 'v:lua.MiniCompletion.completefunc_lsp'
   end
-  _G.Config.new_autocmd('LspAttach', nil, on_attach, "Set 'omnifunc'")
+  Config.new_autocmd('LspAttach', nil, on_attach, "Set 'omnifunc'")
 
   -- TODO: needed?
   -- local autotrigger_completion = function(ev)
@@ -161,7 +187,7 @@ later(function()
   --     vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
   --   end
   -- end
-  -- _G.Config.new_autocmd('LspAttach', nil, autotrigger_completion, "Autotrigger completion")
+  -- Config.new_autocmd('LspAttach', nil, autotrigger_completion, "Autotrigger completion")
 
   vim.lsp.config('*', { capabilities = MiniCompletion.get_lsp_capabilities() })
 end)
@@ -170,7 +196,7 @@ later(function()
   require('mini.diff').setup()
 end)
 
-later(function()
+now_if_args(function()
   require('mini.files').setup({ windows = { preview = true } })
 
   -- Add common bookmarks for every explorer. Example usage inside explorer:
@@ -180,7 +206,7 @@ later(function()
     MiniFiles.set_bookmark('c', vim.fn.stdpath('config'), { desc = 'Config' })
     MiniFiles.set_bookmark('w', vim.fn.getcwd, { desc = 'Working directory' })
   end
-  _G.Config.new_autocmd('User', 'MiniFilesExplorerOpen', add_marks, 'Add bookmarks')
+  Config.new_autocmd('User', 'MiniFilesExplorerOpen', add_marks, 'Add bookmarks')
 end)
 
 later(function()
@@ -208,6 +234,10 @@ end)
 
 later(function()
   require('mini.indentscope').setup()
+end)
+
+later(function()
+  require('mini.input').setup()
 end)
 
 later(function()
@@ -294,8 +324,8 @@ later(function()
 
   local insert_with_lookup = function(snippet)
     local lookup = {
-      CURRENT_WEEK = vim.fn.strftime("%V") + 1,
-      HUMAN_FILENAME = vim.fn.tr(vim.fn.expand('%:t:r'), "_-", "  "),
+      CURRENT_WEEK = vim.fn.strftime('%V') + 1,
+      HUMAN_FILENAME = vim.fn.tr(vim.fn.expand('%:t:r'), '_-', '  '),
     }
     return MiniSnippets.default_insert(snippet, { lookup = lookup })
   end
@@ -310,8 +340,8 @@ later(function()
       snippets.gen_loader.from_lang({ lang_patterns = lang_patterns }),
     },
     expand = {
-      insert = insert_with_lookup
-    }
+      insert = insert_with_lookup,
+    },
   })
 
   -- By default snippets available at cursor are not shown as candidates in
@@ -334,17 +364,14 @@ later(function()
 end)
 
 now_if_args(function()
+  local ts_update = function()
+    vim.cmd('TSUpdate')
+  end
+  Config.on_packchanged('nvim-treesitter', { 'update' }, ts_update, ':TSUpdate')
+
   add({
-    source = 'nvim-treesitter/nvim-treesitter',
-    hooks = {
-      post_checkout = function()
-        vim.cmd('TSUpdate')
-      end,
-    },
-  })
-  add({
-    source = 'nvim-treesitter/nvim-treesitter-textobjects',
-    checkout = 'main',
+    'https://github.com/nvim-treesitter/nvim-treesitter',
+    'https://github.com/nvim-treesitter/nvim-treesitter-textobjects',
   })
 
   local languages = {
@@ -395,11 +422,11 @@ now_if_args(function()
   local ts_start = function(ev)
     vim.treesitter.start(ev.buf)
   end
-  _G.Config.new_autocmd('FileType', filetypes, ts_start, 'Start tree-sitter')
+  Config.new_autocmd('FileType', filetypes, ts_start, 'Start tree-sitter')
 end)
 
 now_if_args(function()
-  add('neovim/nvim-lspconfig')
+  add({ 'https://github.com/neovim/nvim-lspconfig' })
 
   vim.lsp.inlay_hint.enable()
   -- Use `:h vim.lsp.enable()` to automatically enable language server based on
@@ -417,10 +444,13 @@ now_if_args(function()
 end)
 
 later(function()
-  add('stevearc/conform.nvim')
+  add({ 'https://github.com/stevearc/conform.nvim' })
 
   -- TODO: write custom "ensure_installed" for missing tools
   require('conform').setup({
+    default_format_opts = {
+      lsp_format = 'fallback',
+    },
     formatters_by_ft = {
       lua = { 'stylua' },
       go = { 'goimports', 'gofmt' },
@@ -448,12 +478,12 @@ later(function()
 end)
 
 now_if_args(function()
-  add('mason-org/mason.nvim')
+  add({ 'https://github.com/mason-org/mason.nvim' })
   require('mason').setup()
 end)
 
 now_if_args(function()
-  add('mason-org/mason-lspconfig.nvim')
+  add({ 'https://github.com/mason-org/mason-lspconfig.nvim' })
   require('mason-lspconfig').setup({
     ensure_installed = {
       'lua_ls',
@@ -467,7 +497,7 @@ now_if_args(function()
 end)
 
 now_if_args(function()
-  add('qvalentin/helm-ls.nvim')
+  add({ 'https://github.com/qvalentin/helm-ls.nvim' })
   require('helm-ls').setup({
     conceal_templates = {
       -- enable the replacement of templates with virtual text of their current values
@@ -477,16 +507,12 @@ now_if_args(function()
 end)
 
 later(function()
-  add('brianhuster/live-preview.nvim')
+  add({ 'https://github.com/brianhuster/live-preview.nvim' })
   require('livepreview').setup()
 end)
 
 later(function()
-  add({
-    source = 'obsidian-nvim/obsidian.nvim',
-    checkout = 'v3.15.4',
-    monitor = 'main',
-  })
+  add({ 'https://github.com/obsidian-nvim/obsidian.nvim' })
   require('obsidian').setup({
     legacy_commands = false,
     ui = {
@@ -536,7 +562,7 @@ later(function()
             return name
           end,
         },
-        ["devops-sync"] = {
+        ['devops-sync'] = {
           note_id_func = function(title)
             local days_from_present = tonumber(title)
             local future_time = os.time() + (days_from_present * 24 * 60 * 60)
@@ -553,3 +579,12 @@ later(function()
     },
   })
 end)
+
+vim.api.nvim_create_autocmd('User', {
+  pattern = 'ObsidianNoteEnter',
+  callback = function()
+    vim.keymap.del('n', '<CR>', { buffer = true })
+
+    -- vim.keymap.set('n', '<leader>oo', require('obsidian.api').smart_action, { buffer = true })
+  end,
+})

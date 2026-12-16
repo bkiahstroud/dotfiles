@@ -1,8 +1,7 @@
-local now, later = MiniDeps.now, MiniDeps.later
-local now_if_args = _G.Config.now_if_args
+local now, now_if_args, later = Config.now, Config.now_if_args, Config.later
 
 now(function()
-  vim.cmd('colorscheme miniautumn')
+  vim.cmd('colorscheme minischeme')
 end)
 
 vim.g.have_nerd_font = true
@@ -17,12 +16,14 @@ vim.o.expandtab = true
 vim.o.shiftwidth = 2
 vim.o.tabstop = 2
 vim.o.spelloptions = 'camel'
+vim.o.winborder = 'single'
+vim.o.pumborder = 'single'
 
-vim.diagnostic.config({
-  virtual_lines = {
-    current_line = true,
-  },
-})
+-- vim.diagnostic.config({
+--   virtual_lines = {
+--     current_line = true,
+--   },
+-- })
 
 -- Override options by listing them before mini.basics setup
 now(function()
@@ -31,6 +32,9 @@ now(function()
     mappings = {
       -- Create `<C-hjkl>` mappings for window navigation
       windows = true,
+
+      -- Make */# not move cursor and better integrated n/N
+      search = true,
     },
     autocommands = {
       -- Set 'relativenumber' only in linewise and blockwise Visual mode
@@ -52,3 +56,27 @@ end)
 -- vim.schedule(function()
 --   vim.o.clipboard = 'unnamedplus'
 -- end)
+
+local diagnostic_opts = {
+  -- Show signs on top of any other sign, but only for warnings and errors
+  signs = { priority = 9999, severity = { min = 'WARN', max = 'ERROR' } },
+
+  -- Show all diagnostics as underline (for their messages type `<Leader>ld`)
+  underline = { severity = { min = 'HINT', max = 'ERROR' } },
+
+  virtual_lines = {
+    current_line = true,
+  },
+  -- virtual_text = {
+  --   current_line = true,
+  --   severity = { min = 'ERROR', max = 'ERROR' },
+  -- },
+
+  -- Don't update diagnostics when typing
+  update_in_insert = false,
+}
+
+-- Use `later()` to avoid sourcing `vim.diagnostic` on startup
+Config.later(function()
+  vim.diagnostic.config(diagnostic_opts)
+end)
