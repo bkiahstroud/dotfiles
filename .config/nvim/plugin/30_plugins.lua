@@ -207,6 +207,24 @@ now_if_args(function()
     MiniFiles.set_bookmark('w', vim.fn.getcwd, { desc = 'Working directory' })
   end
   Config.new_autocmd('User', 'MiniFilesExplorerOpen', add_marks, 'Add bookmarks')
+
+  local yank_path = function()
+    local path = (MiniFiles.get_fs_entry() or {}).path
+    if path == nil then
+      return vim.notify('Cursor is not on valid entry')
+    end
+    local rel_path = path:gsub(vim.fn.getcwd() .. '/', '')
+    vim.fn.setreg('+', rel_path)
+    vim.notify('Copied ' .. rel_path)
+  end
+
+  vim.api.nvim_create_autocmd('User', {
+    pattern = 'MiniFilesBufferCreate',
+    callback = function(args)
+      local b = args.data.buf_id
+      vim.keymap.set('n', 'gy', yank_path, { buffer = b, desc = 'Yank relative path' })
+    end,
+  })
 end)
 
 later(function()
