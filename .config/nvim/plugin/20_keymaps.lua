@@ -139,8 +139,9 @@ nmap_leader('sr', '<Cmd>lua MiniSessions.select("read")<CR>',   'Read')
 nmap_leader('sR', '<Cmd>lua MiniSessions.restart()<CR>',        'Restart')
 nmap_leader('sw', '<Cmd>lua MiniSessions.write()<CR>',          'Write current')
 
-nmap_leader('tT', '<Cmd>horizontal term<CR>', 'Terminal (horizontal)')
-nmap_leader('tt', '<Cmd>vertical term<CR>',   'Terminal (vertical)')
+nmap_leader('tT', '<Cmd>bcd %:p:h<CR><Cmd>horizontal term<CR>', 'Terminal (horizontal)')
+nmap_leader('tt', '<Cmd>bcd %:p:h<CR><Cmd>vertical term<CR>', 'Terminal (vertical)')
+vim.keymap.set('t', '<C-o>', [[<C-\><C-n>]]) -- Return to normal mode in terminal
 
 local make_pick_core = function(cwd, desc)
   return function()
